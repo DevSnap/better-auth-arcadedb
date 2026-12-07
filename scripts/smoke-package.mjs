@@ -67,15 +67,11 @@ try {
   assert.ok(outside.startsWith("..") || isAbsolute(outside));
 
   // Pack through pnpm to exercise the repository's real prepack lifecycle.
-  execFileSync(
-    process.execPath,
-    [pnpm, "pack", "--pack-destination", temporary],
-    {
-      cwd: root,
-      stdio: "inherit",
-      timeout: 120_000,
-    },
-  );
+  execFileSync(pnpm, ["pack", "--pack-destination", temporary], {
+    cwd: root,
+    stdio: "inherit",
+    timeout: 120_000,
+  });
   const archives = (await readdir(temporary)).filter((name) =>
     name.endsWith(".tgz"),
   );

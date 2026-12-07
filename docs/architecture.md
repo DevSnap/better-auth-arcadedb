@@ -4,7 +4,7 @@
 
 The application creates the official ArcadeDB driver client and passes an `ArcadeDBDatabase` handle to the adapter. The driver and Better Auth are peer dependencies to avoid duplicate runtime instances.
 
-Verified versions: Better Auth/test-utils 1.7.10, driver 0.3.0 and server 26.10.2.
+The checkout pins Better Auth/test-utils 1.7.30 and driver 0.4.0 for development. The adapter also accepts driver 0.3.x. See the [compatibility table](../README.md#compatibility) for tested versions.
 
 ## Better Auth factory
 
@@ -14,7 +14,7 @@ The public entry point exports only `arcadeDBAdapter` and `ArcadeDBAdapterConfig
 
 Every custom operation uses the factory's canonical `modelKey` for metadata and the physical `model` for SQL targets. Physical field names are resolved by matching `fieldName ?? key` directly within that canonical model, avoiding ambiguity when models or fields swap names with other schema keys.
 
-Better Auth 1.7.10 converts null serial predicates to zero before dispatch. A small wrapper around predicate-bearing methods preserves the original predicate in Node's `AsyncLocalStorage`; the SQL boundary restores scalar nulls for IDs/references after verifying the canonical model and mapped field. This keeps concurrent and nested invocations isolated while retaining the factory's other transformations. Membership retains SQL null semantics. Revisit this compatibility bridge when upgrading Better Auth.
+Better Auth 1.7.10 converts scalar null serial predicates to zero before dispatch; 1.7.30 preserves them. A small wrapper around predicate-bearing methods preserves the original predicate in Node's `AsyncLocalStorage`; the SQL boundary restores scalar nulls for IDs/references after verifying the canonical model and mapped field. This keeps concurrent and nested invocations isolated while retaining the factory's other transformations. Keep this compatibility bridge while supporting 1.7.10.
 
 ## Toolchain and distribution
 
@@ -42,6 +42,8 @@ DELETE FROM `model` RETURN BEFORE WHERE `id` = :id LIMIT 1
 Concurrent integration tests establish single-consumer behavior, preservation of other matching rows, bounded decrements and no lost increments. Exact bulk counts come from the command's `{ count }` result, never a preliminary SELECT.
 
 Only recognized `ConcurrentModificationException` errors are eligible for bounded single-statement retries outside transactions. Explicit transaction callbacks run with the driver's session-scoped database handle, and conflicts propagate without callback replay. The driver owns begin, commit and rollback handling.
+
+Driver 0.4 adds per-transaction isolation and a response row limit for commands. The adapter leaves isolation at the database default on both supported driver lines. Single-record mutations keep their SQL `LIMIT 1`: a command's response limit cannot restrict how many records it modifies.
 
 ### Serial ID allocation
 

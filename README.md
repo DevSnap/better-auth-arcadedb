@@ -24,14 +24,18 @@ Upgrading from 0.2.0 to 1.0.0 requires no API or database schema changes.
 
 | Component                    | Verified version     |
 | ---------------------------- | -------------------- |
-| Better Auth / test utilities | 1.7.10               |
-| `@arcadedb/driver`           | 0.3.0                |
-| ArcadeDB                     | 26.10.2              |
+| Better Auth / test utilities | 1.7.30               |
+| `@arcadedb/driver`           | 0.3.0 and 0.4.0      |
+| ArcadeDB                     | 26.10.2 and 26.11.1  |
 | Node.js                      | >=22 (CI: 22 and 24) |
+
+Integration tests passed with both drivers on ArcadeDB 26.10.2, and with driver 0.4.0 on ArcadeDB 26.11.1.
 
 Use ESM imports. Better Auth-generated string IDs, UUID strings and auto-incrementing numeric IDs (`generateId: "serial"`) are supported. Application IDs are distinct from ArcadeDB RIDs.
 
 ## Installation
+
+For the published 1.0.0 release, use the 0.3.x driver:
 
 ```sh
 npm install better-auth-arcadedb@1.0.0 better-auth@1.7.10 @arcadedb/driver@0.3.0
@@ -52,8 +56,7 @@ pnpm pack
 `pnpm pack` builds the ESM package through `prepack`. Repository development uses the exact pnpm version in `packageManager` and Node 22.18+ or 24.11+ (Node 24 recommended). The published package supports Node >=22. In your consuming project's directory, install the archive and peer dependencies:
 
 ```sh
-npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.0.tgz
-npm install better-auth@1.7.10 @arcadedb/driver@0.3.0
+npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.0.tgz better-auth@1.7.30 @arcadedb/driver@0.4.0
 ```
 
 ## Configure Better Auth
