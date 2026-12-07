@@ -31,7 +31,7 @@ pnpm pack
 `prepack` builds `dist`. Inspect the archive: it should contain built JavaScript and declarations, TypeScript sources for source maps, package metadata, README, changelog and license. Local environment files must not be included. `test:package` checks the packed artifact in an isolated consumer. To check the archive manually in a separate ESM project:
 
 ```sh
-npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.0.tgz better-auth@1.7.30 @arcadedb/driver@0.4.0
+npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.1.tgz better-auth@1.7.30 @arcadedb/driver@0.4.0
 node --input-type=module -e 'import { arcadeDBAdapter } from "better-auth-arcadedb"; console.log(typeof arcadeDBAdapter)'
 ```
 

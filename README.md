@@ -35,10 +35,8 @@ Use ESM imports. Better Auth-generated string IDs, UUID strings and auto-increme
 
 ## Installation
 
-For the published 1.0.0 release, use the 0.3.x driver:
-
 ```sh
-npm install better-auth-arcadedb@1.0.0 better-auth@1.7.10 @arcadedb/driver@0.3.0
+npm install better-auth-arcadedb@1.0.1 better-auth@1.7.30 @arcadedb/driver@0.4.0
 ```
 
 ### Build a local tarball
@@ -56,7 +54,7 @@ pnpm pack
 `pnpm pack` builds the ESM package through `prepack`. Repository development uses the exact pnpm version in `packageManager` and Node 22.18+ or 24.11+ (Node 24 recommended). The published package supports Node >=22. In your consuming project's directory, install the archive and peer dependencies:
 
 ```sh
-npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.0.tgz better-auth@1.7.30 @arcadedb/driver@0.4.0
+npm install /path/to/better-auth-arcadedb/better-auth-arcadedb-1.0.1.tgz better-auth@1.7.30 @arcadedb/driver@0.4.0
 ```
 
 ## Configure Better Auth
